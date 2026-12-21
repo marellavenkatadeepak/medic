@@ -1,6 +1,12 @@
 # MediChain AI 🏥⛓️
 
-> **AI-powered, blockchain-secured decentralized healthcare intelligence platform.**
+Team research prototype for managing access to health records and booking appointments. Marella Venkata Deepak contributed to [MediChainRecords](blockchain/contracts/MediChainRecords.sol), appointment booking and backend setup documentation.
+
+**Demo boundary** · Use synthetic records and a local test chain. The research paper was accepted at ICDDS'26. The repository does not establish clinical suitability, regulatory compliance or end-to-end post-quantum protection.
+
+## Local verification
+
+Use Node.js 22 with npm, Python 3.11 with pip and a development wallet for the blockchain flow. Follow Quick Start below in separate terminals. From `blockchain/` run `npm run compile` and `npm test` after installation. Inspect the [test suite](blockchain/test/MediMatch.test.ts) for coverage. Check the FastAPI schema at `http://localhost:8000/docs` and verify that the frontend loads before attempting a booking with fictional details.
 
 🏆 **HackaLeague Track:** Digital, Economic & Information Systems
 
@@ -65,7 +71,7 @@ When a user selects **Patient** on the landing page, they are taken to the regis
 
 ## 🧑‍⚕️ Patient Dashboard
 
-![Patient Dashboard](./screenshots/patient-dashboard.png)
+[Browse the dashboard screenshots](screenshots/)
 
 The Patient Dashboard is the core interface for patients. It is organized into several tabs/views:
 
@@ -471,7 +477,6 @@ The **Provider Profile** tab lets doctors set up their public-facing profile —
 | **AI Services** | Gemini AI, Tavus Avatar API |
 
 ### System Flow
-### System Flow
 
 ```
 Patient (MetaMask) ──► Upload Report ──► InsForge Storage / FastAPI Backend
@@ -603,8 +608,3 @@ medicare-hackaleague/
 ---
 
 > **Built for HackaLeague** — *Decentralized. Intelligent. Patient-first.*
-#   m e d i c 
- 
- #   m e d i c 
- 
- 
