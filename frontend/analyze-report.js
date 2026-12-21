@@ -17,12 +17,9 @@ export default async function (req) {
 
     try {
 
-
         console.log(`[Invoked] analyze-report method=${req.method}`);
         const body = await req.json();
         const { file_base64, file_cid, encryption_key, iv, file_type, patient_wallet, file_name, source } = body;
-
-        console.log(`[Parsed Body] source=${source || 'direct'} file=${file_name}`);
 
         if (!patient_wallet) {
             return new Response(JSON.stringify({ error: 'patient_wallet required' }), {
@@ -40,7 +37,6 @@ export default async function (req) {
                 });
             }
 
-            console.log(`[IPFS] Fetching CID: ${file_cid}`);
             const gateway = "https://gateway.pinata.cloud/ipfs";
             const response = await fetch(`${gateway}/${file_cid}`);
 
@@ -67,8 +63,7 @@ export default async function (req) {
                     throw new Error("Decryption resulted in empty file. Check key/iv.");
                 }
 
-            } catch (decryptErr) {
-                console.error("[Crypto Error]", decryptErr);
+            } catch {
                 throw new Error("Decryption failed");
             }
         }
@@ -79,7 +74,7 @@ export default async function (req) {
             });
         }
 
-        const apiKey = Deno.env.get('GOOGLE_API_KEY');
+        const apiKey = Deno.env.get('GOOGLE_API_KEY')?.trim();
         if (!apiKey) {
             console.error("GOOGLE_API_KEY missing in environment");
             return new Response(JSON.stringify({
@@ -92,7 +87,6 @@ export default async function (req) {
         // Initialize SDK
         const genAI = new GoogleGenerativeAI(apiKey);
 
-        console.log(`[Processing] Analyzing file: ${file_name || 'unknown'}`);
         const contentType = file_type || 'application/pdf';
 
         const systemInstruction = `You are a professional medical analysis AI assistant. Analyze the provided medical report and return a structured JSON response. 
@@ -140,12 +134,9 @@ export default async function (req) {
 
             responseText = result.response.text();
 
-        } catch (aiError) {
-            console.error(`[AI Error] Model ${primaryModelId} failed:`, aiError);
+        } catch {
             return new Response(JSON.stringify({
-                error: 'AI Analysis Failed',
-                details: aiError.message,
-                stack: aiError.stack
+                error: 'AI Analysis Failed'
             }), {
                 status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' }
             });
@@ -157,8 +148,7 @@ export default async function (req) {
         let analysis;
         try {
             analysis = JSON.parse(responseText);
-        } catch (e) {
-            console.error("JSON Parse Error:", e, "Raw:", responseText);
+        } catch {
             // Attempt cleanup
             try {
                 const cleaned = responseText.replace(/```json\n?|\n?```/g, '').trim();
@@ -217,8 +207,6 @@ export default async function (req) {
 
         if (dbError) throw dbError;
 
-        console.log('[Success] Analysis stored:', dbRecord[0].id);
-
         return new Response(JSON.stringify({
             success: true,
             analysis: {
@@ -231,12 +219,9 @@ export default async function (req) {
             headers: { ...corsHeaders, 'Content-Type': 'application/json' },
         });
 
-    } catch (err) {
-        console.error("Function Fatal Error:", err);
+    } catch {
         return new Response(JSON.stringify({
-            error: 'Server Error during analysis',
-            details: err.message,
-            stack: err.stack
+            error: 'Server Error during analysis'
         }), {
             status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' }
         });

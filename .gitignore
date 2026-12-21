@@ -68,3 +68,5 @@ venv/
 
 # Functions env (legacy edge functions)
 functions/.env
+functions/.env.*
+!functions/.env.example
