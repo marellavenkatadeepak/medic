@@ -32,10 +32,11 @@ export default async function (req) {
         }
 
         // 2. Init clients
-        const supabaseUrl = Deno.env.get('INSFORGE_BASE_URL');
-        const supabaseKey = Deno.env.get('ANON_KEY');
-        const googleKey = Deno.env.get('GOOGLE_API_KEY') || "AIzaSyAiboVwrC6N3gbdoBXLDf5nUd3QrppdFMM";
+        const supabaseUrl = Deno.env.get('INSFORGE_BASE_URL')?.trim();
+        const supabaseKey = Deno.env.get('ANON_KEY')?.trim();
+        const googleKey = Deno.env.get('GOOGLE_API_KEY')?.trim();
 
+        if (!googleKey) throw new Error("GOOGLE_API_KEY is not set");
         if (!supabaseUrl || !supabaseKey) throw new Error("Missing INSFORGE_BASE_URL or ANON_KEY");
 
         const insforge = createClient({
@@ -136,16 +137,15 @@ Return your response STRICTLY as a JSON object with the following fields:
         insforge.database.from('chat_history').insert([
             { patient_wallet, role: 'user', message },
             { patient_wallet, role: 'assistant', message: response.answer, warning: response.warning, confidence: response.confidence },
-        ]).then(() => console.log("[DB] Chat saved")).catch(e => console.error("[DB] Save error:", e));
+        ]).then(() => console.log("[DB] Chat saved")).catch(() => console.error("[DB] Save failed"));
 
         return new Response(JSON.stringify(response), {
             status: 200,
             headers: { ...corsHeaders, 'Content-Type': 'application/json' },
         });
 
-    } catch (err) {
-        console.error("Chat Error:", err);
-        return new Response(JSON.stringify({ error: 'Chat failed', details: err.message }), {
+    } catch {
+        return new Response(JSON.stringify({ error: 'Chat failed' }), {
             status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' }
         });
     }
