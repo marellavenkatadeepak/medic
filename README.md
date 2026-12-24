@@ -6,6 +6,10 @@
 
 Upload medical reports, receive instant AI diagnostics with risk scores, chat with an AI health assistant, watch personalized AI doctor video explanations — all with patient-controlled, on-chain access management and zero-knowledge encryption.
 
+## Research
+
+**MediChain AI: Post-Quantum Security in Decentralized Health Records** was accepted at ICDDS 2026. Marella Venkata Deepak is the second of four authors. [See the official acceptance entry](https://github.com/ieeecsbangalorechapter/icdds/blob/63554f1547be34b39e7989a938b38ea5022c9c9b/data/accepted-papers-data.js#L116-L117) and [review the research and prototype scope](RESEARCH.md).
+
 ---
 
 ## 🖼️ Website Overview

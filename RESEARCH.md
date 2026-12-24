@@ -1,6 +1,12 @@
 # MediChain AI research and prototype
 
-**MediChain AI: Post-Quantum Security in Decentralized Health Records** was accepted at ICDDS'26 according to the project contributor. Publication, proceedings and DOI remain unverified. Add a publisher link only after confirming the author list and title.
+**MediChain AI: Post-Quantum Security in Decentralized Health Records**
+
+**Accepted at the 5th International Conference on Data, Decision and Systems (ICDDS 2026).** [Official conference list](https://ieeecsbangalorechapter.github.io/icdds/accepted-papers.html) · [Exact entry in the organizer’s records](https://github.com/ieeecsbangalorechapter/icdds/blob/63554f1547be34b39e7989a938b38ea5022c9c9b/data/accepted-papers-data.js#L116-L117)
+
+The manuscript lists Shreeharsha, Marella Venkata Deepak, Mujawar Zaid Siraj and Ramesh Chandra Vuppala, in that order. The organizer abbreviates the second author’s name as Marella Deepak (BMSIT).
+
+The paper asks how a patient could grant temporary access to records during an emergency without relying on someone to revoke it later. It describes access that expires automatically, encrypted off-chain record storage and a hybrid approach to protecting record keys. These are research claims. The prototype review below covers only the code in this repository.
 
 This repository demonstrates parts of a health-record workflow with synthetic data. The paper's title describes its research topic. The contract alone establishes neither post-quantum protection nor clinical accuracy.
 
