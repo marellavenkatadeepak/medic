@@ -17,9 +17,6 @@ export default async function (req) {
         const body = await req.json();
         const { file_base64, file_type, patient_wallet, file_name } = body;
 
-        console.log(`[Parsed Body] keys=${Object.keys(body)}`);
-        console.log(`[Metadata] file=${file_name} type=${file_type} wallet=${patient_wallet} base64_len=${file_base64 ? file_base64.length : 0}`);
-
         if (!file_base64 || !patient_wallet) {
             console.error('[Error] Missing file_base64 or patient_wallet');
             return new Response(JSON.stringify({ error: 'file_base64 and patient_wallet required' }), {
@@ -27,11 +24,13 @@ export default async function (req) {
             });
         }
 
-        // Initialize Clients
-        // SDK key precedence: Service Role > Anon > Environment default
+        const baseUrl = Deno.env.get('INSFORGE_BASE_URL')?.trim();
+        const anonKey = Deno.env.get('ANON_KEY')?.trim();
+        if (!baseUrl || !anonKey) throw new Error('Missing InsForge configuration');
+
         const insforge = createClient({
-            baseUrl: Deno.env.get('INSFORGE_BASE_URL'),
-            anonKey: Deno.env.get('ANON_KEY'),
+            baseUrl,
+            anonKey,
             auth: {
                 persistSession: false,
                 autoRefreshToken: false,
@@ -40,21 +39,17 @@ export default async function (req) {
         });
 
         // Use environment variable for API Key (secure)
-        const apiKey = Deno.env.get('GOOGLE_API_KEY') || "AIzaSyAiboVwrC6N3gbdoBXLDf5nUd3QrppdFMM";
+        const apiKey = Deno.env.get('GOOGLE_API_KEY')?.trim();
 
         if (!apiKey) {
             console.error("GOOGLE_API_KEY missing");
             throw new Error('GOOGLE_API_KEY is not set');
-        } else {
-            // Log partial key for debugging (safe)
-            console.log(`[Config] Using Google API Key: ${apiKey.slice(0, 5)}...`);
         }
 
         const genAI = new GoogleGenerativeAI(apiKey);
         const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
 
         // Use provided base64 file directly
-        console.log(`[Processing] Analyzing uploaded file: ${file_name || 'unknown'}`);
 
         const base64File = file_base64;
         const contentType = file_type || 'application/pdf';
@@ -88,7 +83,6 @@ export default async function (req) {
         ]);
 
         const responseText = result.response.text();
-        console.log("AI Response:", responseText);
 
         // Parse JSON safely
         let analysis;
@@ -98,8 +92,7 @@ export default async function (req) {
             const jsonMatch = cleanedText.match(/\{[\s\S]*\}/);
             const jsonString = jsonMatch ? jsonMatch[0] : cleanedText;
             analysis = JSON.parse(jsonString);
-        } catch (e) {
-            console.error("JSON Parse Error:", e, "Response Text:", responseText);
+        } catch {
             // Fallback object
             analysis = {
                 summary: 'Analysis completed but format was invalid. Please review the raw report manually.',
@@ -140,11 +133,8 @@ export default async function (req) {
             .select();
 
         if (dbError) {
-            console.error('[DB Error]', dbError);
             throw dbError;
         }
-
-        console.log('[Success] Analysis stored:', dbRecord[0].id);
 
         const responseData = {
             success: true,
@@ -166,9 +156,8 @@ export default async function (req) {
             headers: { ...corsHeaders, 'Content-Type': 'application/json' },
         });
 
-    } catch (err) {
-        console.error("Function Error:", err);
-        return new Response(JSON.stringify({ error: 'Processing failed', details: err.message }), {
+    } catch {
+        return new Response(JSON.stringify({ error: 'Processing failed' }), {
             status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' }
         });
     }

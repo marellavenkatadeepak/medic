@@ -22,7 +22,7 @@ export default async function (req) {
             });
         }
 
-        const apiKey = Deno.env.get('GOOGLE_API_KEY') || "AIzaSyAiboVwrC6N3gbdoBXLDf5nUd3QrppdFMM";
+        const apiKey = Deno.env.get('GOOGLE_API_KEY')?.trim();
         if (!apiKey) {
             throw new Error('GOOGLE_API_KEY is not set');
         }
@@ -67,9 +67,8 @@ export default async function (req) {
             headers: { ...corsHeaders, 'Content-Type': 'application/json' },
         });
 
-    } catch (error) {
-        console.error('Error generating organ analysis:', error);
-        return new Response(JSON.stringify({ error: error.message }), {
+    } catch {
+        return new Response(JSON.stringify({ error: 'Organ analysis failed' }), {
             status: 500,
             headers: { ...corsHeaders, 'Content-Type': 'application/json' },
         });
