@@ -9,7 +9,7 @@ const roles = {
   doctor: ['Open shared records', 'Review a sample report', 'Check appointment details'],
 };
 
-export default function HeroSection() {
+export default function HeroSection({ preview = false }: { preview?: boolean }) {
   const [role, select] = useState<'patient' | 'doctor'>('patient');
   return <section className={styles.hero}>
     <div className={styles.grid}>
@@ -21,7 +21,7 @@ export default function HeroSection() {
           {(['patient','doctor'] as const).map(r=>
             <button key={r} aria-pressed={role===r} onClick={()=>select(r)}>{r==='patient'?'Patient':'Doctor'}</button>)}
         </div>
-        <Link className={styles.action} href={'/register?role='+role}>Register as a {role} →</Link>
+        {preview ? <a className={styles.action} href="#research">Explore the research ↓</a> : <Link className={styles.action} href={'/register?role='+role}>Register as a {role} →</Link>}
       </div>
       <div className={styles.preview} aria-live="polite">
         <small>{role} workflow</small>
@@ -32,7 +32,7 @@ export default function HeroSection() {
         <ol>{roles[role].map((step,i)=><li key={step}><span>0{i+1}</span>{step}</li>)}</ol>
       </div>
     </div>
-    <aside className={styles.paper}>
+    <aside id="research" className={styles.paper}>
       <small>Accepted at ICDDS 2026</small>
       <h2>MediChain AI: Post-Quantum Security in Decentralized Health Records</h2>
       <p>The paper explores temporary access to records in emergencies. The prototype demonstrates selected workflows.</p>

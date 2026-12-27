@@ -1,0 +1,9 @@
+*{box-sizing:border-box}
+body{margin:0;background:#fcf8f5;color:#291832;font:16px/1.5 system-ui}
+header,footer{padding:24px 6%;border-block:1px solid #dfd1db}
+header{font-weight:800;font-size:22px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}
+header span,footer{font-weight:500;font-size:14px}
+main>section:first-child{padding-top:clamp(40px,6vw,90px)}
+ol{padding:0;list-style:none;margin:0}
+button{background:none;border:0;font:inherit}
+a{text-decoration:none}
