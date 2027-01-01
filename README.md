@@ -1,6 +1,8 @@
 # MediChain AI 🏥⛓️
 
-> **AI-powered, blockchain-secured decentralized healthcare intelligence platform.**
+A team research prototype for health-record access and appointment booking. [Research notes, author order and verification steps](RESEARCH.md) · [Conference acceptance](https://ieeecsbangalorechapter.github.io/icdds/accepted-papers.html)
+
+Venkata Deepak Marella is the second of four authors on the paper accepted at ICDDS 2026. His prototype work included record contracts and appointment booking. Use fictional records when testing. Clinical accuracy and production readiness remain unverified.
 
 🏆 **HackaLeague Track:** Digital, Economic & Information Systems
 
@@ -607,8 +609,3 @@ medicare-hackaleague/
 ---
 
 > **Built for HackaLeague** — *Decentralized. Intelligent. Patient-first.*
-#   m e d i c 
- 
- #   m e d i c 
- 
- 
